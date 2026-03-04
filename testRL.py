@@ -1,30 +1,29 @@
-import random as rd
+import gymnasium as gym
+from stable_baselines3 import PPO
 
-# this is a simple code to demonstrate how reinforcement learning works
-# here are 2 shops thats sell defferent products
-# here we figure out the probability of buying goods from shop1 or shop2
+# Create environment
+#env = gym.make("CartPole-v1", render_mode="rgb_array")
+env = gym.make("CartPole-v1")
 
-# if a shop returns 1, means it give a good product
-# if it returns 0, then the product is bad
+# Create PPO model
+model = PPO(
+    policy="MlpPolicy",
+    env=env,
+    verbose=1
+)
 
-# this shop give bad products 80% and good products 20% of the time
-def shop1():
+# Train model
+model.learn(total_timesteps=10000)
+
+# Test trained model
+obs, _ = env.reset()
+
+for _ in range(1000):
+    action, _ = model.predict(obs)
+    obs, reward, done, truncated, info = env.step(action)
+    env.render()
     
-    return int(rd.randint(1,10) <= 2)
+    if done or truncated:
+        obs, _ = env.reset()
 
-# this shop give bad products 20% and good products 80% of the time
-def shop2():
-    return int(rd.randint(1,10) > 2)
-
-'''for i in range(100):
-    print(shop1(),end = " ")
-print("--------------------------------")
-for i in range(100):
-    print(shop2(),end = " ")'''
-
-
-# since our bot does not know which shop is good than the other
-# we need to train it or give some sample visits at each shop to buy products
-# initially the probability to buy from both the shop will be 50-50
-p_shop1 = 0.5
-p_shop2 = 0.5
+env.close()

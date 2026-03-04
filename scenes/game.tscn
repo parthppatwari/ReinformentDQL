@@ -1,17 +1,14 @@
-[gd_scene load_steps=12 format=3 uid="uid://kgtrivragl4"]
+[gd_scene load_steps=11 format=3 uid="uid://kgtrivragl4"]
 
 [ext_resource type="Script" uid="uid://pxna1dpiwjcv" path="res://scripts/game_manager.gd" id="1_u5sy4"]
 [ext_resource type="PackedScene" uid="uid://igmjjhdpni2x" path="res://scenes/player.tscn" id="1_uwrxv"]
 [ext_resource type="FontFile" uid="uid://ba2mh7klooyjn" path="res://assets/fonts/PixelOperator8.ttf" id="2_gee14"]
 [ext_resource type="Texture2D" uid="uid://b6pecjbt2o1vm" path="res://assets/sprites/world_tileset.png" id="2_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://b3yypecfj3bpm" path="res://scenes/coin.tscn" id="4_lbhrr"]
-[ext_resource type="PackedScene" uid="uid://ci67gm48m2uid" path="res://scenes/killzone.tscn" id="5_iywne"]
 [ext_resource type="PackedScene" uid="uid://duelueki14sha" path="res://scenes/slime.tscn" id="6_p57ef"]
+[ext_resource type="Script" uid="uid://b6opr3fnqb85a" path="res://scripts/http_request.gd" id="7_u5sy4"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_0tnpc"]
-
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_p57ef"]
-distance = -17.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lnu2h"]
 texture = ExtResource("2_yqjtg")
@@ -185,6 +182,15 @@ sources/0 = SubResource("TileSetAtlasSource_lnu2h")
 
 [node name="Game" type="Node2D"]
 
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(12, -65)
+zoom = Vector2(2, 2)
+limit_left = -9999697
+limit_top = -10000030
+limit_right = 10000303
+limit_bottom = 103
+position_smoothing_enabled = true
+
 [node name="GameManager" type="Node" parent="."]
 unique_name_in_owner = true
 script = ExtResource("1_u5sy4")
@@ -202,25 +208,8 @@ theme_override_font_sizes/font_size = 16
 text = "you have collected X coins"
 label_settings = SubResource("LabelSettings_0tnpc")
 
-[node name="coin" parent="GameManager" instance=ExtResource("4_lbhrr")]
-position = Vector2(-19, -48)
-
 [node name="Player" parent="." instance=ExtResource("1_uwrxv")]
-position = Vector2(-200, 40)
-
-[node name="Camera2D" type="Camera2D" parent="Player"]
-zoom = Vector2(4, 4)
-limit_left = -9999983
-limit_top = -9999995
-limit_right = 10000017
-limit_bottom = 85
-position_smoothing_enabled = true
-
-[node name="killzone" parent="." instance=ExtResource("5_iywne")]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone"]
-position = Vector2(86, 164)
-shape = SubResource("WorldBoundaryShape2D_p57ef")
+position = Vector2(-144, 44)
 
 [node name="TileMap" type="TileMap" parent="."]
 position = Vector2(59, 0)
@@ -239,6 +228,9 @@ position = Vector2(-188, -45)
 [node name="coin3" parent="Coin" instance=ExtResource("4_lbhrr")]
 position = Vector2(234, 14)
 
+[node name="coin9" parent="Coin" instance=ExtResource("4_lbhrr")]
+position = Vector2(-19, -48)
+
 [node name="coin4" parent="Coin" instance=ExtResource("4_lbhrr")]
 position = Vector2(53, -15)
 
@@ -254,6 +246,9 @@ position = Vector2(-141, -25)
 [node name="coin8" parent="Coin" instance=ExtResource("4_lbhrr")]
 position = Vector2(-170, -155)
 
+[node name="coin2" parent="Coin" instance=ExtResource("4_lbhrr")]
+position = Vector2(16, -129)
+
 [node name="Platform" type="Node" parent="."]
 
 [node name="enemies" type="Node" parent="."]
@@ -267,34 +262,12 @@ position = Vector2(244, 35)
 [node name="Slime4" parent="enemies" instance=ExtResource("6_p57ef")]
 position = Vector2(142, -77)
 
-[node name="Label4" type="Label" parent="."]
-offset_left = -371.0
-offset_top = -65.0
-offset_right = -273.0
-offset_bottom = -31.0
-theme_override_colors/font_color = Color(0.011764706, 0.14901961, 0.34901962, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("2_gee14")
-theme_override_font_sizes/font_size = 8
-text = "USE A,D OR ARROW KEYS TO MOVE AROUND"
-autowrap_mode = 2
-
-[node name="Label6" type="Label" parent="."]
-offset_left = -389.0
-offset_top = -259.0
-offset_right = -305.0
-offset_bottom = -205.0
-theme_override_colors/font_color = Color(0.09803922, 0.3137255, 0.7529412, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("2_gee14")
-text = "Don't jump down"
-horizontal_alignment = 1
-autowrap_mode = 2
-
-[node name="Slime" parent="." instance=ExtResource("6_p57ef")]
+[node name="Slime3" parent="enemies" instance=ExtResource("6_p57ef")]
 position = Vector2(-111, -156)
 
-[node name="coin" parent="." instance=ExtResource("4_lbhrr")]
-position = Vector2(16, -129)
+[node name="Node" type="Node" parent="."]
+
+[node name="HTTPRequest" type="HTTPRequest" parent="Node"]
+script = ExtResource("7_u5sy4")
+
+[connection signal="request_completed" from="Node/HTTPRequest" to="Node/HTTPRequest" method="_on_HTTPRequest_request_completed"]
