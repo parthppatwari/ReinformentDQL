@@ -253,17 +253,17 @@ position = Vector2(16, -129)
 
 [node name="enemies" type="Node" parent="."]
 
-[node name="Slime" parent="enemies" instance=ExtResource("6_p57ef")]
+[node name="Slime1" parent="enemies" instance=ExtResource("6_p57ef")]
 position = Vector2(-100, -30)
 
 [node name="Slime2" parent="enemies" instance=ExtResource("6_p57ef")]
 position = Vector2(244, 35)
 
-[node name="Slime4" parent="enemies" instance=ExtResource("6_p57ef")]
-position = Vector2(142, -77)
-
 [node name="Slime3" parent="enemies" instance=ExtResource("6_p57ef")]
 position = Vector2(-111, -156)
+
+[node name="Slime4" parent="enemies" instance=ExtResource("6_p57ef")]
+position = Vector2(142, -77)
 
 [node name="Node" type="Node" parent="."]
 
