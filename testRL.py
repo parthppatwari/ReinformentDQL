@@ -29,4 +29,6 @@ for _ in range(1000):
     if done or truncated:
         obs, _ = env.reset()
 
+while(1):
+    env.render()
 env.close()
